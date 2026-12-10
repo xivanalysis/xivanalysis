@@ -9,6 +9,7 @@ import {
 } from '@xivanalysis/tooltips'
 import {useDataContext} from 'components/DataContext'
 import {ActionKey, ITEM_ID_OFFSET} from 'data/ACTIONS'
+import {Language} from 'data/LANGUAGES'
 import {StatusKey, STATUS_ID_OFFSET} from 'data/STATUSES'
 import {useObserver} from 'mobx-react'
 import {CSSProperties, memo, ReactNode, useContext, useState} from 'react'
@@ -23,23 +24,38 @@ export interface ProviderProps {
 	children?: ReactNode
 }
 
+const XIVAPI_BASE_URL = 'https://v2.xivapi.com/api'
+
+/** Chinese edition data from thewakingsands' xivapi v2 mirror. Uses `chs` rather than `zh`. */
+const WAKINGSANDS_BASE_URL = 'https://xivapi-v2.xivcdn.com/api'
+
+interface TooltipSource {
+	baseUrl: string
+	language: string
+}
+
+function getTooltipSource(gameLanguage: Language): TooltipSource {
+	if (gameLanguage === Language.CHINESE) {
+		return {baseUrl: WAKINGSANDS_BASE_URL, language: 'chs'}
+	}
+	return {baseUrl: XIVAPI_BASE_URL, language: gameLanguage}
+}
+
 /** Tooltip data provider. Wrapping here to supply i18n language context. */
 export function Provider({children}: ProviderProps) {
 	const {i18nStore} = useContext(StoreContext)
 
-	// const baseUrl = i18nStore.gameLanguage === Language.CHINESE
-	// 	? 'https://cafemaker.wakingsands.com'
-	// 	: undefined
-	const baseUrl = 'https://v2.xivapi.com/api'
-
-	return useObserver(() => (
-		<TooltipProvider
-			language={i18nStore.safeGameLanguage}
-			baseUrl={baseUrl}
-		>
-			{children}
-		</TooltipProvider>
-	))
+	return useObserver(() => {
+		const {baseUrl, language} = getTooltipSource(i18nStore.safeGameLanguage)
+		return (
+			<TooltipProvider
+				language={language}
+				baseUrl={baseUrl}
+			>
+				{children}
+			</TooltipProvider>
+		)
+	})
 }
 
 export type TooltipProps =
@@ -109,6 +125,8 @@ class LabelData extends Data {
 export interface LabelProps extends BaseTooltipProps {
 	children?: ReactNode
 	name?: string
+	/** Fallback icon until the API provides one. */
+	icon?: string
 
 	showIcon?: boolean
 	showName?: boolean
@@ -120,6 +138,7 @@ function Label({
 	id,
 	children,
 	name: providedName,
+	icon: providedIcon,
 	showIcon = true,
 	showName = true,
 	iconSize,
@@ -130,11 +149,13 @@ function Label({
 		id,
 	})
 
-	const icon = data == null
+	// The API may lack the row, so don't spin forever.
+	const iconSrc = data?.icon ?? providedIcon
+	const icon = iconSrc == null
 		? <Icon loading name="circle notch"/>
 		: (
 			<img
-				src={data.icon}
+				src={iconSrc}
 				alt=""
 				className={styles.image}
 				style={{height: iconSize}}
