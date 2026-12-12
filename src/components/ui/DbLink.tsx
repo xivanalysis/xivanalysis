@@ -26,8 +26,7 @@ export interface ProviderProps {
 
 const XIVAPI_BASE_URL = 'https://v2.xivapi.com/api'
 
-/** Chinese edition data from thewakingsands' xivapi v2 mirror. Uses `chs` rather than `zh`. */
-const WAKINGSANDS_BASE_URL = 'https://xivapi-v2.xivcdn.com/api'
+const XIVAPI_CN_BASE_URL = 'https://xivapi-v2.xivcdn.com/api'
 
 interface TooltipSource {
 	baseUrl: string
@@ -36,7 +35,7 @@ interface TooltipSource {
 
 function getTooltipSource(gameLanguage: Language): TooltipSource {
 	if (gameLanguage === Language.CHINESE) {
-		return {baseUrl: WAKINGSANDS_BASE_URL, language: 'chs'}
+		return {baseUrl: XIVAPI_CN_BASE_URL, language: 'chs'}
 	}
 	return {baseUrl: XIVAPI_BASE_URL, language: gameLanguage}
 }

@@ -5,7 +5,7 @@ import {getUserLanguage} from 'utilities'
 
 export const gameLanguageEditions: GameEdition[] = [
 	GameEdition.GLOBAL,
-	GameEdition.CHINESE, // thewakingsands' xivapi mirror
+	GameEdition.CHINESE, // XIVAPI V2
 ]
 
 function getGameLanguage(language: Language): Language {
