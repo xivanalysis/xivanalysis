@@ -639,7 +639,7 @@
   "game.roles.physical-ranged-dps": "DPS physiques à distance",
   "game.roles.tank": "Tank",
   "game.roles.unsupported": "Non supporté",
-  "gnb.about.description": "",
+  "gnb.about.description": "Cet analyseur cherche les erreurs importantes et faciles à déceler dans votre façon de jouer, afin de les corriger pour améliorer vos dégâts pendant un combat en tant que Pistosabreur.\nSi vous cherchez à découvrir comment le job se joue, voici une liste de guides : \n* [Guide général de tanking par Aletin en Anglais](https://goo.gl/nYzAnq)\n* [Opener du Pistosabreur par Krom en Anglais](https://u.cubeupload.com/krom/O1Ms7E.png)\n* [Rotation du Pistosabreur par Krom en Anglais](https://u.cubeupload.com/krom/ZOrXeg.png)\n\nSi vous avez des suggestions sur ce module, n'hésitez pas à rejoindre le discord xivanalysis et utiliser les canaux dédiés au feedback.\n",
   "gnb.ammo.checklist.requirement.waste.name": "Utilisez autant de Cartouches d'éther que possible",
   "gnb.ammo.combo-overcap.content": "",
   "gnb.ammo.combo-overcap.content-pre-7-4": "",
